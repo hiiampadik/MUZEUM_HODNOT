@@ -102,7 +102,8 @@ export const exhibitionList = {
 
 /** School list under the value-generator map. */
 export const schoolList = {
-  title: 'Školy, ktoré čakajú na Váš dar:',
+  /** Fallback when the CMS list title is empty. */
+  title: 'Podporené školy:',
   /** Column names. */
   school: 'Škola',
   address: 'Adresa',

@@ -1,7 +1,7 @@
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { EarthGlobeIcon } from '@sanity/icons';
 
-/** Generátor hodnôt (singleton): cover + page builder + map with points. */
+/** Generátor hodnôt (singleton): cover + page builder + map and list of schools. */
 export const valueGenerator = defineType({
   name: 'valueGenerator',
   title: 'Generátor hodnôt',
@@ -43,8 +43,22 @@ export const valueGenerator = defineType({
         'Keď je vypnuté, mapa sa na stránke nezobrazí. Nevyplnená hodnota znamená zobraziť.',
     }),
     defineField({
+      name: 'showList',
+      title: 'Zobraziť zoznam',
+      type: 'boolean',
+      initialValue: true,
+      description:
+        'Keď je vypnuté, zoznam škôl sa na stránke nezobrazí. Nevyplnená hodnota znamená zobraziť.',
+    }),
+    defineField({
+      name: 'listTitle',
+      title: 'Nadpis zoznamu',
+      type: 'string',
+      description: 'Nadpis nad zoznamom škôl. Keď je prázdny, použije sa „Podporené školy:“.',
+    }),
+    defineField({
       name: 'mapPoints',
-      title: 'Body na mape',
+      title: 'Školy (body na mape)',
       type: 'array',
       of: [defineArrayMember({ type: 'mapPoint' })],
     }),

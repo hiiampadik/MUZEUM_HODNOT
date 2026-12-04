@@ -196,6 +196,8 @@ export const VALUE_GENERATOR_QUERY = defineQuery(/* groq */ `
     ${edgeCoverFields},
     ${pageBuilderFields},
     showMap,
+    showList,
+    listTitle,
     mapPoints[]{
       _key,
       title,

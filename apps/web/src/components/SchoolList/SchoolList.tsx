@@ -39,9 +39,12 @@ function normalize(text: string): string {
  */
 export function SchoolList({
   schools,
+  title,
   // initialAmounts,
 }: {
   schools: readonly MapPointData[];
+  /** Heading from the CMS; falls back to the default copy when empty. */
+  title?: string | null;
   // initialAmounts: DonationAmounts | null;
 }) {
   const [query, setQuery] = useState('');
@@ -80,7 +83,7 @@ export function SchoolList({
   return (
     <section className={styles.section}>
       <Title as="h2" underline className={styles.title}>
-        {schoolList.title}
+        {title?.trim() || schoolList.title}
       </Title>
       <div className={styles.search}>
         <label htmlFor={searchId} className={styles.searchLabel}>

@@ -32,6 +32,11 @@ export default async function ValueGeneratorPage() {
   const points = page?.mapPoints ?? [];
   // Unset value means "show".
   const showMap = page?.showMap !== false;
+  const showList = page?.showList !== false;
+  // Location is optional; schools without it only appear in the list.
+  const hasMapPoints = points.some(
+    (p) => typeof p.location?.lat === 'number' && typeof p.location?.lng === 'number',
+  );
   // Funding is temporarily hidden in SchoolList, so the amounts are not fetched.
   // Last known raised amounts, baked into the HTML; refreshed in the browser.
   // const amounts = showMap && points.length > 0 ? await fetchDonationAmounts() : null;
@@ -46,15 +51,16 @@ export default async function ValueGeneratorPage() {
         <Heading className={`${builder.titleCenter} reveal`} style={revealOrder(1)}>{pages.valueGenerator}</Heading>
       </Container>
 
-      {showMap && points.length > 0 && (
-        <>
-          <Container width="narrow" className="reveal">
-            <ValueMap points={points} />
-          </Container>
-          <Container className="reveal">
-            <SchoolList schools={points} />
-          </Container>
-        </>
+      {showMap && hasMapPoints && (
+        <Container width="narrow" className="reveal">
+          <ValueMap points={points} />
+        </Container>
+      )}
+
+      {showList && points.length > 0 && (
+        <Container className="reveal">
+          <SchoolList schools={points} title={page?.listTitle} />
+        </Container>
       )}
 
       {/* Full width: the builder constrains each block to its own layout width. */}

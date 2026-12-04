@@ -4,7 +4,7 @@ import { GeopointMapInput } from '../components/GeopointMapInput';
 
 /**
  * A point on the Generátor hodnôt map (a school).
- * Popover content: title, address, campaign URL (shown as a pill). Position via geopoint.
+ * Popover content: title, address, campaign URL (shown as a pill). Position via geopoint (optional; points without it are list-only).
  * The same points feed the school list under the map (with the address).
  */
 export const mapPoint = defineType({
@@ -28,13 +28,13 @@ export const mapPoint = defineType({
     }),
     defineField({
       name: 'location',
-      title: 'Poloha',
+      title: 'Poloha (voliteľné)',
       type: 'geopoint',
       description:
+        'Voliteľné — keď poloha nie je vyplnená, škola sa na mape nezobrazí (v zozname áno). ' +
         'Klikni do mapy alebo zadaj desatinné stupne (WGS84). Napr. Bratislava: Latitude 48.1486, ' +
         'Longitude 17.1077. Nadmorskú výšku (Altitude) nechaj prázdnu — mapa ju nepoužíva.',
       components: { input: GeopointMapInput },
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'address',

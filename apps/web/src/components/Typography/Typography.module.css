@@ -16,7 +16,7 @@
 .titleUnderline {
   text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 2.4px;
+  text-decoration-thickness: var(--underline-thickness);
   text-underline-offset: 0.16em;
   /* Settles in under the title just after the title itself appears (follows
      the enclosing `.reveal` block's --reveal-order). */

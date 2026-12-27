@@ -30,6 +30,12 @@
   --radius-lg: 20px; /* cards, nav pills */
   --radius-full: 999px;
 
+  /* Nav brand pill height — the footer sizes its logo to match. */
+  --brand-height: 38px;
+
+  /* Accent underline under titles. */
+  --underline-thickness: 2.4px;
+
   /* Colors */
   --color-bg: #ececf0; /* page background */
   --color-surface: #ffffff; /* cards */

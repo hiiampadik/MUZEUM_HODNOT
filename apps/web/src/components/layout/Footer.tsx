@@ -7,7 +7,9 @@ import type {
   SETTINGS_QUERYResult,
   CONTACT_QUERYResult,
 } from '@/sanity/types.generated';
-import { footer } from '@/lib/strings';
+import { footer, nav, site } from '@/lib/strings';
+import { routes } from '@/lib/routes';
+import { mainNavItems } from '@/lib/navigation';
 import styles from './Footer.module.css';
 
 type FooterProps = {
@@ -68,41 +70,28 @@ function PartnerLogos({ logos }: { logos: PartnerLogo[] }) {
 
 export function Footer({ settings, contact }: FooterProps) {
   const social = settings?.socialLinks ?? [];
+  const donateLink = settings?.donateLink;
   const museumPartnerLogos = settings?.partnerLogos ?? [];
   const valuesPartnerLogos = settings?.valuesPartnerLogos ?? [];
 
   const hasMuseumPartners = Boolean(settings?.partners) || museumPartnerLogos.length > 0;
   const hasValuesPartners =
     Boolean(settings?.valuesPartnersText) || valuesPartnerLogos.length > 0;
+  const hasContact = Boolean(contact?.phone || contact?.email || contact?.address);
 
   return (
     <footer className={styles.footer}>
       <Container>
-        <div className={styles.footerInner}>
-          {/* Contact, social links + administrative info — sourced from the Contact page */}
-          <div className={`${styles.row} reveal`}>
-            <div>
-              <Title as="h2" className={styles.heading}>
-                {footer.contact}
-              </Title>
-              <div>
-                {contact?.phone && (
-                  <p>
-                    <Link href={`tel:${contact.phone}`}>{contact.phone}</Link>
-                  </p>
-                )}
-                {contact?.email && (
-                  <p>
-                    <Link href={`mailto:${contact.email}`}>{contact.email}</Link>
-                  </p>
-                )}
-                <RichText value={contact?.address} />
-              </div>
-            </div>
+        <div className={`${styles.top} reveal`}>
+          <div className={styles.brand}>
+            <Link href={routes.home} className={styles.brandLink} aria-label={nav.homeAriaLabel}>
+              <span aria-hidden="true" className={styles.brandLogo} />
+            </Link>
+            <p className={styles.tagline}>{site.description}</p>
 
             {social.length > 0 && (
-              <div>
-                <Title as="h2" className={styles.heading}>
+              <div className={styles.socialBlock}>
+                <Title as="h2" className={styles.colHeading}>
                   {footer.social}
                 </Title>
                 <ul className={styles.social}>
@@ -128,48 +117,102 @@ export function Footer({ settings, contact }: FooterProps) {
                 </ul>
               </div>
             )}
-
-            {contact?.administrativeInfo && (
-              <div>
-                <Title as="h2" className={styles.heading}>
-                  {footer.administrative}
-                </Title>
-                <RichText value={contact.administrativeInfo} />
-              </div>
-            )}
-
           </div>
 
-          <div className={`${styles.row} reveal`}>
+          <nav className={styles.sitemap} aria-label={footer.navAriaLabel}>
+            <Title as="h2" className={styles.colHeading}>
+              {footer.navigation}
+            </Title>
+            <ul className={styles.linkList}>
+              {mainNavItems.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={styles.navLink}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              {donateLink?.href && (
+                <li>
+                  <Link
+                    href={donateLink.href}
+                    target={donateLink.newTab === false ? '_self' : undefined}
+                    className={styles.navLink}
+                  >
+                    {donateLink.label || nav.donateFallback}
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </nav>
+
+          {/* Contact + administrative info — sourced from the Contact page */}
+          {hasContact && (
+            <div className={styles.contact}>
+              <Title as="h2" className={styles.colHeading}>
+                {footer.contact}
+              </Title>
+              <div className={styles.colBody}>
+                {contact?.phone && (
+                  <p>
+                    <Link href={`tel:${contact.phone}`}>{contact.phone}</Link>
+                  </p>
+                )}
+                {contact?.email && (
+                  <p>
+                    <Link href={`mailto:${contact.email}`}>{contact.email}</Link>
+                  </p>
+                )}
+                <RichText value={contact?.address} />
+              </div>
+            </div>
+          )}
+
+          {contact?.administrativeInfo && (
+            <div className={styles.admin}>
+              <Title as="h2" className={styles.colHeading}>
+                {footer.administrative}
+              </Title>
+              <div className={styles.colBody}>
+                <RichText value={contact.administrativeInfo} />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {(hasValuesPartners || hasMuseumPartners) && (
+          <div className={`${styles.partners} reveal`}>
             {/* Partners — Generátor hodnôt */}
             {hasValuesPartners && (
-              <div className={styles.columnPartners}>
-                <Title as="h2" className={styles.heading}>
+              <section className={styles.partnerPanel}>
+                <Title as="h2" className={styles.colHeading}>
                   {footer.valuesPartners}
                 </Title>
                 <RichText value={settings?.valuesPartnersText} />
                 <PartnerLogos logos={valuesPartnerLogos} />
-              </div>
+              </section>
             )}
 
             {/* Partners — Múzeum hodnôt */}
             {hasMuseumPartners && (
-              <div className={styles.columnPartners}>
-                  <Title as="h2" className={styles.heading}>
-                    {footer.partners}
-                  </Title>
-                  <RichText value={settings?.partners} />
-                  <PartnerLogos logos={museumPartnerLogos} />
-              </div>
+              <section className={styles.partnerPanel}>
+                <Title as="h2" className={styles.colHeading}>
+                  {footer.partners}
+                </Title>
+                <RichText value={settings?.partners} />
+                <PartnerLogos logos={museumPartnerLogos} />
+              </section>
             )}
           </div>
+        )}
 
-          <div>
-            <p>
-              {footer.creditLead}{' '}
-              <Link href={footer.creditUrl}>{footer.creditName}</Link>
-            </p>
-          </div>
+        <div className={styles.bottom}>
+          <p>
+            © {new Date().getFullYear()} {footer.copyright}
+          </p>
+          <p>
+            {footer.creditLead}{' '}
+            <Link href={footer.creditUrl}>{footer.creditName}</Link>
+          </p>
         </div>
       </Container>
     </footer>

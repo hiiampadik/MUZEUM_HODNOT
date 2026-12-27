@@ -54,6 +54,11 @@ export const footer = {
   partners: 'Partneri výstav Múzeum hodnôt',
   valuesPartners: 'Partneri programu Generátor hodnôt',
   social: 'Sledujte nás!',
+  /** Sitemap column heading + its landmark label. */
+  navigation: 'Navigácia',
+  navAriaLabel: 'Navigácia v pätičke',
+  /** Copyright line; the year is prepended at build time. */
+  copyright: 'Múzeum hodnôt. Všetky práva vyhradené.',
   /** Credit line; the name links out to the designer/developer's site. */
   creditLead: 'Design & vývoj webu:',
   creditName: 'Bronislav Musil',

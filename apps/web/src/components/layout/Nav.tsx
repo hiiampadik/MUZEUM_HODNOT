@@ -7,6 +7,7 @@ import { Link } from '../Link/Link';
 import { Container } from '../Container/Container';
 import { routes } from '@/lib/routes';
 import { nav } from '@/lib/strings';
+import { mainNavItems } from '@/lib/navigation';
 import styles from './Nav.module.css';
 
 type NavProps = {
@@ -17,13 +18,7 @@ type NavProps = {
   } | null;
 };
 
-const items = [
-  { href: routes.exhibitions, label: nav.exhibitions, emoji: '👀' },
-  { href: routes.valueGenerator, label: nav.valueGenerator, emoji: '🔮' },
-  { href: routes.methodicalMaterials, label: nav.methodicalMaterials, emoji: '📚' },
-  { href: routes.aboutPlatform, label: nav.aboutPlatform, emoji: '👻' },
-  { href: routes.contact, label: nav.contact, emoji: '🤹' },
-];
+const items = mainNavItems;
 
 /** Static export runs with trailingSlash, so the pathname may end in "/". */
 const isCurrentPath = (pathname: string, href: string) =>

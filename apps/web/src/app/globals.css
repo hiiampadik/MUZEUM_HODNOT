@@ -57,7 +57,7 @@ html {
 }
 
 body {
-  min-height: 100svh;
+  min-height: 100vh;
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
@@ -76,9 +76,12 @@ video {
 }
 
 a {
-  color: var(--accent-link);
+  /*color: var(--accent-link);*/
   text-decoration: underline;
-  text-decoration-color: var(--accent-link);
+  /*text-decoration-color: var(--accent-link);*/
+  text-decoration-color: black;
+  text-decoration-thickness: 1.6px !important;
+  text-underline-offset: 0.08em;
 }
 
 @media (hover: hover) {

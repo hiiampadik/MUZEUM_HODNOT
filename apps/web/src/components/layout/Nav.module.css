@@ -30,15 +30,13 @@
    font so it matches the height the wordmark text used to have. Minimal
    vertical padding keeps it roughly the same height as the other pills. */
 .brand {
+  composes: frostedSurface from '../../styles/mixins.module.css';
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 38px;
   padding: 0.2em 0.5em;
   border-radius: var(--radius-lg);
-  background: var(--color-surface-opacity);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   color: var(--color-fg);
   font-family: var(--font-display);
   font-size: var(--font-size-title);

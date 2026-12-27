@@ -27,7 +27,6 @@ export function ExhibitionCard({ exhibition }: { exhibition: ExhibitionSummary }
         </div>
         {roleList.length > 0 && (
           <>
-            <hr className={styles.divider} />
             <dl className={styles.roles}>
               {roleList.map((r) => (
                 <div key={r._key} className={styles.role}>
@@ -40,7 +39,6 @@ export function ExhibitionCard({ exhibition }: { exhibition: ExhibitionSummary }
         )}
         {summary && (
           <>
-            <hr className={styles.divider} />
             <div className={styles.band}>
               <Text className={styles.excerpt}>{summary}</Text>
             </div>

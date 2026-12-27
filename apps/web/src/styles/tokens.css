@@ -27,13 +27,12 @@
   /* Radius */
   --radius-sm: 8px;
   --radius-md: 13px; /* buttons */
-  --radius-lg: 30px; /* cards, nav pills */
+  --radius-lg: 20px; /* cards, nav pills */
   --radius-full: 999px;
 
   /* Colors */
   --color-bg: #ececf0; /* page background */
   --color-surface: #ffffff; /* cards */
-  --color-surface-opacity: rgb(255 255 255 / 0.9); /* translucent surface (nav pills) */
   --color-surface-muted: #f8f8fa; /* subtle panels */
   --color-fg: #000000;
   --color-on-accent: #ffffff; /* text on an accent fill */
@@ -46,7 +45,9 @@
   /* Accent palette (underline + button color per section) */
 
   /*--accent-blue: #3f5bea;*/
-  --accent-strong: #edece4;
+  /* Translucent so it tints any surface like a multiply of #edece4 would, without
+     mix-blend-mode (which isolates inside .reveal animations and flashes beige). */
+  --accent-strong: rgb(75 65 0 / 0.1);
   /*--accent-strong: #f9ffcc;*/
   --accent-link: #0099ff;
   --accent-text-selection: #9ed9ff;
@@ -77,7 +78,7 @@
   --font-size-label-tiny: 0.8125rem; /* 13px */
 
   --line-height-heading: 1.15;
-  --line-height-body: 1.35;
+  --line-height-body: 1.30;
   --letter-spacing-label: -0.02em; /* ≈ -0.28px @ 14px */
   --letter-spacing-value: 0.02em; /* uppercase meta/name values */
 

@@ -6,7 +6,7 @@
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-height: 100vh;
   padding-top: var(--nav-height, 8.5rem);
   /* Same as the grid's gap, so the strip left below the tiles matches the gap
      between them. */
@@ -39,7 +39,7 @@
    phones, where the tiles are stacked and deliberately taller than one screen. */
 @media (min-width: 901px) {
   .hero {
-    max-height: 100svh;
+    max-height: 100vh;
   }
 }
 
@@ -54,7 +54,7 @@
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-md);
+  gap: var(--space-xs);
   /* 500px tall, shrinking if the viewport cannot fit that much. The auto top
      margin eats whatever height is left over, pinning the tiles to the bottom
      of the hero — one grid gap above the edge of the viewport. */
@@ -72,13 +72,8 @@
 .tilesColumn {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-xs);
   min-height: 0;
-
-  @media (max-width: 480px) {
-    gap: var(--space-sm);
-  }
-
 }
 
 .tilesColumn .tile {
@@ -153,7 +148,7 @@
     grid-template-rows: none;
     /* Stacked, the first card starts halfway down the viewport — the hero's
        own padding-top already covers the nav, so subtract it. */
-    margin-top: calc(50svh - var(--nav-height, 8.5rem));
+    margin-top: calc(50vh - var(--nav-height, 8.5rem));
   }
   .tilesColumn .tile,
   .introCardSolo {

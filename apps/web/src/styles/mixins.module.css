@@ -1,0 +1,11 @@
+/* Reusable style bundles for CSS Modules. Pull one into a class with
+   `composes: <name> from '<relative path>/styles/mixins.module.css';` — it
+   must be the first declaration, in a plain single-class selector (no :hover / @media). */
+
+/* Translucent white surface with a background blur (nav pills, brand). */
+.frostedSurface {
+  background: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.1));
+}

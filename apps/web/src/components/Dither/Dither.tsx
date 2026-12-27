@@ -27,9 +27,9 @@ export const DITHER_MODE: DitherMode = 'bayer';
 // export const DITHER_MATRIX_SIZE: BayerSize = 2;
 
 /** On-screen size of one dithered pixel, in CSS px. */
-export const DITHER_CELL_SIZE = 2;
+export const DITHER_CELL_SIZE = 1;
 /** Side of the Bayer matrix. */
-export const DITHER_MATRIX_SIZE: BayerSize = 2;
+export const DITHER_MATRIX_SIZE: BayerSize = 4;
 
 /**
  * Channel weights for picking the nearest palette colour. Plain RGB [1, 1, 1]

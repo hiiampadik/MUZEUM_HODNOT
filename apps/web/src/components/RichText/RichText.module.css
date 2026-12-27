@@ -1,5 +1,5 @@
 .root > * + * {
-  margin-top: var(--space-xs);
+  margin-top: var(--space-2xs);
 }
 
 .root ul {
@@ -17,10 +17,12 @@
 }
 
 .root a {
-  color: var(--accent-link);
+  /*color: var(--accent-link);*/
+  color: black;
   text-decoration: underline;
-  text-decoration-color: var(--accent-link);
-  text-decoration-thickness: 1.2px !important;
+  /*text-decoration-color: var(--accent-link);*/
+  text-decoration-color: black;
+  text-decoration-thickness: 1.6px !important;
   text-underline-offset: 0.08em;
 }
 
@@ -34,5 +36,4 @@
   font-weight: 500;
   background: var(--accent-strong);
   border-radius: 4px;
-  mix-blend-mode: multiply;
 }

@@ -58,12 +58,20 @@
   --accent-link: #0099ff;
   --accent-text-selection: #9ed9ff;
 
-  /* Live dither palette (Dither component): red, green, magenta, white.
-     White multiplies away into the page background. Matched to the approved
-     homepage render; mind that macOS screenshots are Display P3, so #ff0000
-     multiplied onto the page bg shows up there as #d82e20 (not a darker red).
+  /* Live dither palette (Dither component), "Primaries" reference: navy,
+     paint-box red, purple, green, pink, pale yellow, white. Sampled from a
+     Display P3 screenshot and converted to sRGB; purple and green then pushed
+     to the sRGB gamut edge (OKLCH max chroma, slightly lighter) for more
+     saturation. White multiplies away into the page background.
      An optional number after a colour is its weight: > 1 = used more,
-     < 1 = less (steps of ~0.02 are already visible). */
+     < 1 = less (steps of ~0.02 are already visible). Purple and pink sit
+     close to greys, so unweighted they flood neutral photos and even pure
+     white (shifted by the Bayer spread) — white is boosted so the photos'
+     white fade still melts into the page. Tuned together with DITHER_SPREAD
+     and DITHER_SATURATION in Dither.tsx. */
+  /*--dither-palette: #0000b2, #ff0000 1.1, #248c68 0.7, #ffbffa 0.9, #ffff77, #ffffff 1.25;*/
+  /*--dither-palette: #ff7bd8 0.7, #18964f 0.7, #008cff, #ffffff;*/
+
   --dither-palette: #ff0000, #00ff00, #ff00f2, #ffffff;
   /*--dither-palette: #fff300 1.3, #00b2ff 1.15, #ff2b8a 0.9, #ffffff;*/
 

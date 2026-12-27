@@ -10,7 +10,7 @@ import {
   readPalette,
 } from './bayer';
 import { createRenderer, type DitherParams, type DitherRenderer } from './renderers';
-import { Trail } from './trail';
+import { Ripples } from './ripples';
 import styles from './Dither.module.css';
 
 export type { BayerSize, DitherMode } from './bayer';
@@ -43,13 +43,19 @@ export const DITHER_COLOR_WEIGHTS: ColorWeights = [1, 1, 1];
  * palette colour (fraction of the full 0–255 range). Higher = more mixing
  * between palette colours, lower = flatter posterized areas.
  */
-export const DITHER_SPREAD = 0.9;
+export const DITHER_SPREAD = 0.45;
+/**
+ * Saturation boost of the source before dithering (1 = unchanged). Photos are
+ * mostly neutral, so without it they land on white and the near-grey palette
+ * colours and read as washed out. Leaves white untouched, so fades stay clean.
+ */
+export const DITHER_SATURATION = 2;
 /** Extra spread under the pointer trail — the dither "boils" where the mouse passes. */
 export const DITHER_TRAIL_BOOST = 1.25;
-/** Radius of the pointer trail, in CSS px. */
-export const DITHER_TRAIL_RADIUS = 140;
-/** Roughly how long the trail takes to fade out, in seconds. */
-export const DITHER_TRAIL_DURATION = 1.2;
+/** How far a pointer ripple spreads before it dies out, in CSS px. */
+export const DITHER_RIPPLE_RADIUS = 400;
+/** Lifetime of one pointer ripple, in seconds. */
+export const DITHER_RIPPLE_DURATION = 1.5;
 
 /**
  * Bottom share of the image over which the trail fades to nothing, so the
@@ -73,14 +79,15 @@ type DitherProps = {
    */
   palette?: readonly string[];
   /**
-   * React to the mouse: it leaves a fading trail where the spread rises. Only
+   * React to the mouse: ripples spread from where it moves, raising the spread
+   * along their crests, like rings on water. Only
    * on devices with a fine hovering pointer (off on phones/tablets), only with
    * WebGL, and never with prefers-reduced-motion.
    */
   interactive?: boolean;
   trailBoost?: number;
-  trailRadius?: number;
-  trailDuration?: number;
+  rippleRadius?: number;
+  rippleDuration?: number;
   /** Bottom share of the image (0–1) over which the trail fades out. */
   trailFadeBottom?: number;
   /**
@@ -117,8 +124,27 @@ function scaleImage(
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(source, (width - w) / 2, anchorBottom ? height - h : 0, w, h);
+    saturate(ctx, width, height, DITHER_SATURATION);
   }
   return canvas;
+}
+
+/**
+ * Pushes each pixel away from its Rec. 601 luma by `amount`. Done on the pixel
+ * data rather than with `ctx.filter`, which older Safari ignores. Throws if the
+ * canvas is CORS-tainted, like the renderers' setImage.
+ */
+function saturate(ctx: CanvasRenderingContext2D, width: number, height: number, amount: number) {
+  if (amount === 1) return;
+  const image = ctx.getImageData(0, 0, width, height);
+  const d = image.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const luma = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    d[i] = luma + (d[i] - luma) * amount;
+    d[i + 1] = luma + (d[i + 1] - luma) * amount;
+    d[i + 2] = luma + (d[i + 2] - luma) * amount;
+  }
+  ctx.putImageData(image, 0, 0);
 }
 
 function canAnimatePointer() {
@@ -150,8 +176,8 @@ export function Dither({
   palette,
   interactive = false,
   trailBoost = DITHER_TRAIL_BOOST,
-  trailRadius = DITHER_TRAIL_RADIUS,
-  trailDuration = DITHER_TRAIL_DURATION,
+  rippleRadius = DITHER_RIPPLE_RADIUS,
+  rippleDuration = DITHER_RIPPLE_DURATION,
   trailFadeBottom = DITHER_TRAIL_FADE_BOTTOM,
   fadeEdge = 'bottom',
   aspectRatio,
@@ -161,7 +187,7 @@ export function Dither({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<DitherRenderer | null>(null);
   const paramsRef = useRef<DitherParams | null>(null);
-  const trailRef = useRef<Trail | null>(null);
+  const trailRef = useRef<Ripples | null>(null);
   const [source, setSource] = useState<HTMLImageElement | null>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -251,30 +277,28 @@ export function Dither({
     return () => ro.disconnect();
   }, [source, cellSize, fadeEdge]);
 
-  // Pointer trail: redraw every frame while it's fading, idle otherwise.
+  // Pointer ripples: redraw every frame while any is spreading, idle otherwise.
   useEffect(() => {
     const root = rootRef.current;
     const renderer = rendererRef.current;
     if (!interactive || !root || !renderer?.interactive || !canAnimatePointer()) return;
 
-    const trail = new Trail();
+    const trail = new Ripples();
     trail.resize(root.clientWidth, root.clientHeight);
     trailRef.current = trail;
 
     let raf = 0;
     let lastFrame = 0;
-    let lastMove = -Infinity;
 
     const tick = (now: number) => {
-      trail.fade(lastFrame ? (now - lastFrame) / 1000 : 0, trailDuration);
+      const dt = lastFrame ? (now - lastFrame) / 1000 : 0;
       lastFrame = now;
-      if (now - lastMove < trailDuration * 1000) {
+      if (trail.step(dt, rippleDuration, rippleRadius)) {
         renderer.setTrail(trail.canvas);
         renderer.render();
         raf = requestAnimationFrame(tick);
       } else {
-        // Faded out: drop the residue and stop the loop.
-        trail.clear();
+        // All ripples died out: stop the loop.
         renderer.setTrail(null);
         renderer.render();
         raf = 0;
@@ -290,16 +314,15 @@ export function Dither({
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const outside =
-        x < -trailRadius ||
-        y < -trailRadius ||
-        x > rect.width + trailRadius ||
-        y > rect.height + trailRadius;
+        x < -rippleRadius ||
+        y < -rippleRadius ||
+        x > rect.width + rippleRadius ||
+        y > rect.height + rippleRadius;
       if (outside) {
         trail.lift();
         return;
       }
-      trail.move(x, y, trailRadius);
-      lastMove = performance.now();
+      trail.move(x, y, rippleRadius);
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const onLeave = (e: PointerEvent) => {
@@ -316,7 +339,7 @@ export function Dither({
       renderer.setTrail(null);
       renderer.render();
     };
-  }, [interactive, trailRadius, trailDuration]);
+  }, [interactive, rippleRadius, rippleDuration]);
 
   const style: CSSProperties = {
     aspectRatio: source ? `${source.naturalWidth} / ${source.naturalHeight}` : aspectRatio,

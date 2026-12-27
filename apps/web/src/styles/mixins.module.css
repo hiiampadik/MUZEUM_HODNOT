@@ -4,8 +4,8 @@
 
 /* Translucent white surface with a background blur (nav pills, brand). */
 .frostedSurface {
-  background: rgb(255 255 255 / 0.6);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.1));
+  background: var(--color-surface);
+  /*-webkit-backdrop-filter: blur(10px);*/
+  /*backdrop-filter: blur(10px);*/
+  filter: drop-shadow(0px 0px 6px rgba(0, 0, 0, 0.03));
 }

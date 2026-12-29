@@ -70,9 +70,9 @@
      white fade still melts into the page. Tuned together with DITHER_SPREAD
      and DITHER_SATURATION in Dither.tsx. */
   /*--dither-palette: #0000b2, #ff0000 1.1, #248c68 0.7, #ffbffa 0.9, #ffff77, #ffffff 1.25;*/
-  /*--dither-palette: #ff7bd8 0.7, #18964f 0.7, #008cff, #ffffff;*/
+  --dither-palette: #ff7bd8 0.7, #18964f 0.7, #008cff, #ffffff;
 
-  --dither-palette: #ff0000, #00ff00, #ff00f2, #ffffff;
+  /*--dither-palette: #ff0000, #00ff00, #ff00f2, #ffffff;*/
   /*--dither-palette: #fff300 1.3, #00b2ff 1.15, #ff2b8a 0.9, #ffffff;*/
 
   /* Active section accent — overridden per section via inline --accent */
